@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Elpen</title>
+    <!-- Load Tailwind CSS for responsive layout helpers -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font 'Inter' for clean, modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================================
+            1. BASE PAGE STYLING & MUTED BLACK / BROWN THEME COLORS
+            ========================================================= */
+        :root {
+            --bg-color: #ebe4dc;        /* Warm muted oatmeal/sand background */
+            --card-bg: #faf7f4;         /* Soft warm off-white card surface */
+            --border-color: #1c1917;     /* Rich charcoal-black border */
+            --accent-espresso: #3e2723;  /* Deep espresso brown */
+            --accent-brown: #6d4c41;     /* Muted cocoa brown */
+            --accent-taupe: #d7ccc8;     /* Soft muted taupe */
+            --accent-sand: #e6dcd3;      /* Warm muted beige */
+            --text-main: #1c1917;        /* Near-black primary text */
+            --text-muted: #57534e;       /* Muted warm stone-gray text */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            /* Subtle muted brown dot pattern background */
+            background-image: radial-gradient(#cbbeb5 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        /* =========================================================
+            2. MAIN CONTAINER
+            ========================================================= */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 2rem auto;
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 8px 8px 0px var(--border-color);
+            overflow: hidden;
+        }
+
+        /* =========================================================
+            3. HEADER BANNER
+            ========================================================= */
+        .site-header {
+            background: linear-gradient(135deg, #29211e 0%, #4e3b33 100%);
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--border-color);
+        }
+
+        .site-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0;
+            color: #faf7f4;
+        }
+
+        .site-subtitle {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #d7ccc8;
+        }
+
+        /* =========================================================
+            4. NAVIGATION BAR & INTERACTIVE HOVER MOVEMENT
+            ========================================================= */
+        .nav-bar {
+            background-color: #f3ede7;
+            padding: 1.25rem 1rem;
+            border-bottom: 3px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-main);
+            background-color: #faf7f4;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.65rem 1.25rem;
+            border: 2.5px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.2s ease,
+                        background-color 0.2s ease,
+                        color 0.2s ease;
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent-taupe);
+            color: var(--text-main);
+        }
+
+        .nav-btn:hover {
+            transform: translate(-3px, -4px) scale(1.04);
+            box-shadow: 6px 7px 0px var(--border-color);
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+        }
+
+        .nav-btn:active {
+            transform: translate(1px, 1px) scale(0.98);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        /* =========================================================
+            5. WELCOME HERO SECTION
+            ========================================================= */
+        .welcome-box {
+            margin: 1.75rem 1.75rem 1.25rem 1.75rem;
+            padding: 1.75rem;
+            background-color: #efe8e0;
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px var(--border-color);
+            text-align: center;
+        }
+
+        .welcome-box h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin: 0 0 0.5rem 0;
+            color: var(--text-main);
+        }
+
+        .welcome-box p {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* =========================================================
+            6. TOP ROW (2 PORTRAIT BOXES) + BOTTOM FULL-WIDTH SLIDER
+            ========================================================= */
+        .skills-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            padding: 0.75rem 1.75rem 2.25rem 1.75rem;
+        }
+
+        .portrait-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .big-card {
+            background-color: #faf7f4;
+            border: 2.5px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.85rem;
+            box-shadow: 5px 5px 0px var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.22s ease,
+                        background-color 0.22s ease;
+        }
+
+        .portrait-card {
+            min-height: 460px;
+        }
+
+        .landscape-card {
+            width: 100%;
+        }
+
+        .big-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 8px 10px 0px var(--border-color);
+            background-color: #efe8e0;
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.35rem 0.85rem;
+            border: 2px solid var(--border-color);
+            border-radius: 999px;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .badge-tech { background-color: #1c1917; color: #faf7f4; }
+        .badge-soft { background-color: #6d4c41; color: #faf7f4; }
+        .badge-slide { background-color: #d7ccc8; color: #1c1917; }
+
+        .big-card h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin: 0 0 1rem 0;
+            color: var(--text-main);
+        }
+
+        .skill-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .skill-list li {
+            background-color: #efe8e0;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: #292524;
+            box-shadow: 2px 2px 0px var(--border-color);
+            line-height: 1.4;
+        }
+
+        .big-card:hover .skill-list li {
+            background-color: #faf7f4;
+        }
+
+        .card-note {
+            margin-top: 1.35rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* =========================================================
+            7. FULL-WIDTH LANDSCAPE PICTURE SLIDER
+            ========================================================= */
+        .mini-slider {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 440px;
+            border: 2.5px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            background-color: #d7ccc8;
+            box-shadow: 3px 3px 0px var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .mini-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .mini-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .mini-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mini-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(28, 25, 23, 0.85);
+            color: #faf7f4;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 0.7rem 1rem;
+            text-align: center;
+        }
+
+        .mini-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #faf7f4;
+            color: var(--border-color);
+            border: 2.5px solid var(--border-color);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transition: all 0.2s ease;
+            z-index: 5;
+        }
+
+        .mini-btn:hover {
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+        }
+
+        .mini-prev { left: 14px; }
+        .mini-next { right: 14px; }
+
+        .mini-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.55rem;
+            margin-top: 0.5rem;
+        }
+
+        .mini-dot {
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            background-color: #d7ccc8;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .mini-dot.active {
+            background-color: var(--accent-espresso);
+            transform: scale(1.2);
+        }
+
+        /* =========================================================
+            8. POPUP ADVERTISEMENT MODAL STYLING
+            ========================================================= */
+        .ad-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(28, 25, 23, 0.72);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .ad-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .ad-modal {
+            position: relative;
+            max-width: 460px;
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 10px 10px 0px var(--border-color);
+            overflow: hidden;
+            transform: scale(0.88) translateY(15px);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .ad-overlay.show .ad-modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .ad-top-bar {
+            background: linear-gradient(135deg, #29211e 0%, #4e3b33 100%);
+            padding: 0.75rem 1.25rem;
+            border-bottom: 3px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ad-tag {
+            background-color: #d7ccc8;
+            color: #1c1917;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.25rem 0.65rem;
+            border: 2px solid var(--border-color);
+            border-radius: 999px;
+        }
+
+        .ad-close-btn {
+            background-color: #faf7f4;
+            color: var(--border-color);
+            border: 2px solid var(--border-color);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 0px var(--border-color);
+            transition: all 0.18s ease;
+        }
+
+        .ad-close-btn:hover {
+            background-color: #991b1b;
+            color: #faf7f4;
+            transform: scale(1.08);
+        }
+
+        .ad-body {
+            padding: 1.65rem;
+            text-align: center;
+        }
+
+        .ad-emoji-banner {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .ad-body h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 0 0.6rem 0;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .ad-body p {
+            font-size: 0.96rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin: 0 0 1.25rem 0;
+            line-height: 1.5;
+        }
+
+        .ad-perks {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .ad-perk-pill {
+            background-color: #efe8e0;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.35rem 0.65rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .ad-cta-btn {
+            display: inline-block;
+            width: 100%;
+            text-decoration: none;
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 0.85rem 1.25rem;
+            border: 2.5px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0px var(--border-color);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.2s ease,
+                        background-color 0.2s ease;
+        }
+
+        .ad-cta-btn:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 6px 7px 0px var(--border-color);
+            background-color: var(--accent-brown);
+        }
+
+        .ad-dismiss-link {
+            display: inline-block;
+            margin-top: 0.85rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .ad-dismiss-link:hover {
+            color: var(--text-main);
+        }
+
+        /* =========================================================
+            9. FOOTER
+            ========================================================= */
+        .site-footer {
+            text-align: center;
+            padding: 1.25rem;
+            border-top: 3px solid var(--border-color);
+            background-color: #f3ede7;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Mobile spacing adjustment */
+        @media (max-width: 720px) {
+            .portrait-row {
+                grid-template-columns: 1fr;
+            }
+            .portrait-card {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-wrapper {
+                margin: 1rem;
+                border-radius: 16px;
+            }
+            .welcome-box {
+                margin: 1.25rem 1.25rem 0.75rem 1.25rem;
+                padding: 1.25rem;
+            }
+            .skills-layout {
+                padding: 0.75rem 1.25rem 1.5rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         POPUP ADVERTISEMENT MODAL
+         ========================================================= -->
+    <div class="ad-overlay" id="adOverlay" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+        <div class="ad-modal">
+            <div class="ad-top-bar">
+                <span class="ad-tag">✨ Sponsored by dIllv3r ✨</span>
+                <button class="ad-close-btn" id="closeAdBtn" aria-label="Close Advertisement">&times;</button>
+            </div>
+            <div class="ad-body">
+                <div class="ad-emoji-banner">✨CHECK OUT✨</div>
+                <h3>📚BOOKS📚</h3>
+                <h3>Have a good read on Harry Potter, Lord of the Rings and many More</h3>
+                <p><strong>A new advanture to discover the world of imagination</p>
+                
+                <div class="ad-perks">
+                    <span class="ad-perk-pill">The Hobbit</span>
+                    <span class="ad-perk-pill">Land of Stories</span>
+                    <span class="ad-perk-pill">The Hunger Games</span>
+                </div>
+
+                <a href="aboutme.html" class="ad-cta-btn" id="adCtaBtn">Check Out Elviane Thomas's Profile &rarr;</a>
+                <br>
+                <button class="ad-dismiss-link" id="dismissAdLink">No thanks</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Page Container -->
+    <div class="page-wrapper">
+
+        <!-- Header Section -->
+        <header class="site-header">
+            <h1 class="site-title">✨ Elviane Thomas ✨</h1>
+            <p class="site-subtitle">⭐SKILLS⭐</p>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-bar" aria-label="Main Navigation">
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="ABOUTME.html" class="nav-btn">About Me</a>
+            <a href="HOBBY.html" class="nav-btn">Hobby</a>
+            <a href="SKILLS.html" class="nav-btn active">Skills</a>
+            <a href="EDUCATION.html" class="nav-btn">Educations</a>
+            <a href="FAVOURITES.html" class="nav-btn">Favourites</a>
+        </nav>
+
+        <!-- Main Welcome Box -->
+        <main>
+            <section class="welcome-box">
+                <h2>⭐SKILLS⭐</h2>
+                <p>⭐See what Elviane Thomas can do⭐</p>
+            </section>
+
+            <!-- Skills Content Layout -->
+            <section class="skills-layout" aria-label="Skills Overview">
+                
+                <!-- Top Row: 2 Portrait Boxes Side-by-Side -->
+                <div class="portrait-row">
+                    <!-- Box 1: Portrait Technical Skills -->
+                    <div class="big-card portrait-card">
+                        <div>
+                            <span class="card-badge badge-tech">Technical Skills</span>
+                            <h3>⭐Digital⭐</h3>
+                            <ul class="skill-list">
+                                <li>💻 Code Block and Xampp</li>
+                                <li>📄 Microsoft Office</li>
+                                <li>🎨 Digital Design</li>
+                                <li>🗂️ Canva</li>
+                            </ul>
+                        </div>
+                        <p class="card-note">✨</p>
+                    </div>
+
+                    <!-- Box 2: Portrait Soft Skills -->
+                    <div class="big-card portrait-card">
+                        <div>
+                            <span class="card-badge badge-soft">Soft Skills</span>
+                            <h3>⭐Communication⭐</h3>
+                            <ul class="skill-list">
+                                <li>🗣️ Communication</li>
+                                <li>🤝 Team Work</li>
+                                <li>⏰ Time Management</li>
+                                <li>💡 Problem Solving</li>
+                            </ul>
+                        </div>
+                        <p class="card-note">✨</p>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Full-Width Landscape Picture Slider -->
+                <div class="big-card landscape-card">
+                    <div>
+                        <span class="card-badge badge-slide">ELVIANE THOMAS</span>
+                        <h3>⭐Skills in Action⭐</h3>
+                        
+                        <!-- Embedded 16:9 Landscape Slider -->
+                        <div class="mini-slider" id="skillSlider">
+                            <button class="mini-btn mini-prev" id="skillPrev" aria-label="Previous Image">&#10094;</button>
+                            <button class="mini-btn mini-next" id="skillNext" aria-label="Next Image">&#10095;</button>
+
+                            <div class="mini-track" id="skillTrack">
+                                <!-- Picture 1 -->
+                                <div class="mini-slide">
+                                    <img src="CREATION.jpeg" alt="Computer & Web Coding">
+                                    <div class="mini-caption">🖥️TECHNICAL SKILLS🖥️</div>
+                                </div>
+                                <!-- Picture 2 -->
+                                <div class="mini-slide">
+                                    <img src="TEAMWORK.jpeg" alt="Teamwork & Collaboration">
+                                    <div class="mini-caption">🤝TEAMWORK🤝</div>
+                                </div>
+                                <!-- Picture 3 -->
+                                <div class="mini-slide">
+                                    <img src="TECHNICAL.jpeg" alt="Creative Projects">
+                                    <div class="mini-caption">🎨CREATION🎨</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dots Indicator -->
+                        <div class="mini-dots" id="skillDots">
+                            <span class="mini-dot active" data-index="0"></span>
+                            <span class="mini-dot" data-index="1"></span>
+                            <span class="mini-dot" data-index="2"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <Footer Section>
+        <footer class="site-footer">
+            2026 Fadilla &bull; Home - Elviane Thomas
+            <br>
+            <button id="reopenAdBtn" style="margin-top: 6px; font-size: 0.8rem; text-decoration: underline; background: none; border: none; color: var(--accent-brown); cursor: pointer;">
+                Show Again
+            </button>
+        </footer>
+
+    </div>
+
+    <!-- Slider & Popup Advertisement Script -->
+    <script>
+        // 1. Picture Slider Logic
+        const skillTrack = document.getElementById('skillTrack');
+        const skillSlides = Array.from(skillTrack.children);
+        const skillNext = document.getElementById('skillNext');
+        const skillPrev = document.getElementById('skillPrev');
+        const skillDots = Array.from(document.getElementById('skillDots').children);
+
+        let skillIndex = 0;
+
+        function updateSkillSlide(index) {
+            skillTrack.style.transform = `translateX(-${index * 100}%)`;
+            skillDots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === index);
+            });
+        }
+
+        skillNext.addEventListener('click', () => {
+            skillIndex = (skillIndex + 1) % skillSlides.length;
+            updateSkillSlide(skillIndex);
+        });
+
+        skillPrev.addEventListener('click', () => {
+            skillIndex = (skillIndex - 1 + skillSlides.length) % skillSlides.length;
+            updateSkillSlide(skillIndex);
+        });
+
+        skillDots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                skillIndex = idx;
+                updateSkillSlide(skillIndex);
+            });
+        });
+
+        // 2. Popup Advertisement Logic
+        const adOverlay = document.getElementById('adOverlay');
+        const closeAdBtn = document.getElementById('closeAdBtn');
+        const dismissAdLink = document.getElementById('dismissAdLink');
+        const reopenAdBtn = document.getElementById('reopenAdBtn');
+
+        // Automatically pop up 1.2 seconds after page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                adOverlay.classList.add('show');
+            }, 1200);
+        });
+
+        function closePopupAd() {
+            adOverlay.classList.remove('show');
+        }
+
+        closeAdBtn.addEventListener('click', closePopupAd);
+        dismissAdLink.addEventListener('click', closePopupAd);
+
+        // Close when clicking outside the popup box
+        adOverlay.addEventListener('click', (e) => {
+            if (e.target === adOverlay) {
+                closePopupAd();
+            }
+        });
+
+        // Close with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && adOverlay.classList.contains('show')) {
+                closePopupAd();
+            }
+        });
+
+        // Reopen button in the footer for easy testing/presentation
+        reopenAdBtn.addEventListener('click', () => {
+            adOverlay.classList.add('show');
+        });
+    </script>
+
+</body>
+</html>

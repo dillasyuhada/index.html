@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><strong>ABOUT ME</title>
+    <!-- Load Tailwind CSS for responsive layout helpers -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font 'Inter' for clean, modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================================
+1. BASE PAGE STYLING & MUTED BLACK / BROWN THEME COLORS
+           ========================================================= */
+        :root {
+            --bg-color: #ebe4dc;         /* Warm muted oatmeal/sand background */
+            --card-bg: #faf7f4;          /* Soft warm off-white card surface */
+            --border-color: #1c1917;     /* Rich charcoal-black border */
+            --accent-espresso: #3e2723;  /* Deep espresso brown */
+            --accent-brown: #6d4c41;     /* Muted cocoa brown */
+            --accent-taupe: #d7ccc8;     /* Soft muted taupe */
+            --accent-sand: #e6dcd3;      /* Warm muted beige */
+            --text-main: #1c1917;        /* Near-black primary text */
+            --text-muted: #57534e;       /* Muted warm stone-gray text */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            /* Subtle muted brown dot pattern background */
+            background-image: radial-gradient(#cbbeb5 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        /* =========================================================
+2. MAIN CONTAINER WITH BOLD CHARCOAL-BLACK BORDER
+           ========================================================= */
+        .page-wrapper {
+            max-width: 1080px;
+            margin: 2rem auto;
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 8px 8px 0px var(--border-color);
+            overflow: hidden;
+        }
+
+        /* =========================================================
+3. HEADER BANNER (DEEP ESPRESSO TO COCOA GRADIENT)
+           ========================================================= */
+        .site-header {
+            background: linear-gradient(135deg, #29211e 0%, #4e3b33 100%);
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--border-color);
+        }
+
+        .site-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0;
+            color: #faf7f4;
+        }
+
+        .site-subtitle {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #d7ccc8;
+        }
+
+        /* =========================================================
+4. NAVIGATION BAR & INTERACTIVE HOVER MOVEMENT
+           ========================================================= */
+        .nav-bar {
+            background-color: #f3ede7;
+            padding: 1.25rem 1rem;
+            border-bottom: 3px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin: 0 auto;
+            gap: 0.75rem;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-main);
+            background-color: #faf7f4;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.65rem 1.25rem;
+            border: 2.5px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.2s ease,
+                        background-color 0.2s ease,
+                        color 0.2s ease;
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent-taupe);
+            color: var(--text-main);
+        }
+
+        .nav-btn:hover {
+            transform: translate(-3px, -4px) scale(1.04);
+            box-shadow: 6px 7px 0px var(--border-color);
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+        }
+
+        .nav-btn:active {
+            transform: translate(1px, 1px) scale(0.98);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        /* =========================================================
+5. ABOUT ME HERO TITLE BANNER
+           ========================================================= */
+        .about-hero {
+            margin: 1.75rem 1.75rem 1.25rem 1.75rem;
+            padding: 1.75rem;
+            background-color: #efe8e0;
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px var(--border-color);
+            text-align: center;
+        }
+
+        .about-hero h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin: 0 0 0.5rem 0;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .thought-pill {
+            display: inline-block;
+            margin-top: 0.35rem;
+            padding: 0.35rem 1rem;
+            background-color: #5d4037;
+            color: #faf7f4;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 2px solid var(--border-color);
+            border-radius: 999px;
+        }
+
+        /* =========================================================
+6. ABOUT ME CONTENT & BOX CLASSES
+           ========================================================= */
+        .about-sections {
+            padding: 0.5rem 1.75rem 2rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .quick-facts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+        }
+
+        /* Stacked vertically below quick facts */
+        .family-friends-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Side-by-side split layout: Text Left + Big Picture Box Aside Right */
+        .info-box {
+            background-color: #faf7f4;
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 4px 4px 0px var(--border-color);
+            display: grid;
+            grid-template-columns: 1fr 1.55fr;
+            gap: 1.5rem;
+            align-items: center;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.22s ease,
+                        background-color 0.22s ease;
+        }
+
+        .info-text-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-text-col ul {
+            list-style-type: disc;
+            padding-left: 1.35rem;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #292524;
+        }
+
+        .info-text-col li::marker {
+            color: var(--accent-espresso);
+            font-weight: 800;
+        }
+
+        .age-box,
+        .dob-box,
+        .location-box {
+            background-color: #faf7f4;
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.35rem;
+            box-shadow: 4px 4px 0px var(--border-color);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.22s ease,
+                        background-color 0.22s ease;
+        }
+
+        .info-box:hover,
+        .age-box:hover,
+        .dob-box:hover,
+        .location-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 7px 9px 0px var(--border-color);
+            background-color: #f6f0ea;
+        }
+
+        .box-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0.25rem 0 0 0;
+            line-height: 1.5;
+        }
+
+        .card-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.35rem 0.9rem;
+            border: 2px solid var(--border-color);
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+
+        .badge-dark {
+            background-color: #1c1917;
+            color: #faf7f4;
+        }
+
+        .badge-cocoa {
+            background-color: #5d4037;
+            color: #faf7f4;
+        }
+
+        .badge-taupe {
+            background-color: #d7ccc8;
+            color: #1c1917;
+        }
+
+        .badge-sand {
+            background-color: #e6dcd3;
+            color: #1c1917;
+        }
+
+        .info-text-col p {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #292524;
+        }
+
+        /* =========================================================
+7. BIG ASIDE PHOTO SLIDER INSIDE EACH BOX
+           ========================================================= */
+        .box-slider {
+            position: relative;
+            width: 100%;
+        }
+
+        .box-slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent-brown);
+        }
+
+        .box-slider-window {
+            position: relative;
+            overflow: hidden;
+            border: 2.5px solid var(--border-color);
+            border-radius: 14px;
+            background-color: #f3ede7;
+            box-shadow: 4px 4px 0px var(--border-color);
+        }
+
+        .box-slides-track {
+            display: flex;
+            transition: transform 0.38s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .box-slide-slot {
+            min-width: 100%;
+            height: 360px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.65rem;
+            background-color: #faf7f4;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .box-slide-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .box-slide-slot img[src=""] {
+            display: none;
+        }
+
+        .box-slide-slot img:not([src=""]) + .slot-placeholder {
+            display: none;
+        }
+
+        .slot-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #6d4c41;
+            border-radius: 10px;
+            width: 100%;
+            height: 100%;
+            padding: 1rem;
+        }
+
+        .mini-slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #faf7f4;
+            color: var(--border-color);
+            border: 2.5px solid var(--border-color);
+            box-shadow: 2px 2px 0px var(--border-color);
+            font-size: 1.05rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .mini-slider-btn:hover {
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+            transform: translateY(-52%) scale(1.06);
+        }
+
+        .mini-slider-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .mini-prev { left: 0.65rem; }
+        .mini-next { right: 0.65rem; }
+
+        .mini-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        .mini-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-color);
+            background-color: #d7ccc8;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mini-dot.active {
+            background-color: var(--accent-espresso);
+            transform: scale(1.25);
+        }
+
+        .back-home-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 0.25rem;
+        }
+
+        /* =========================================================
+8. FOOTER
+           ========================================================= */
+        .site-footer {
+            text-align: center;
+            padding: 1.25rem;
+            border-top: 3px solid var(--border-color);
+            background-color: #f3ede7;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .info-box {
+                grid-template-columns: 1fr;
+            }
+            .box-slide-slot {
+                height: 290px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-wrapper {
+                margin: 1rem;
+                border-radius: 16px;
+            }
+            .quick-facts-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-hero {
+                margin: 1.25rem 1.25rem 1rem 1.25rem;
+                padding: 1.25rem;
+            }
+            .about-hero h2 {
+                font-size: 1.35rem;
+            }
+            .about-sections {
+                padding: 0.5rem 1.25rem 1.5rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Page Container with Thick Charcoal-Black Border -->
+    <div class="page-wrapper">
+
+        <!-- Header Section -->
+        <header class="site-header">
+            <h1 class="site-title">✨ Elviane Thomas ✨</h1>
+            <p class="site-subtitle">⭐ABOUT ME⭐</p>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-bar" aria-label="Main Navigation">
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="ABOUTME.html" class="nav-btn active">About Me</a>
+            <a href="HOBBY.html" class="nav-btn">Hobby</a>
+            <a href="skills.html" class="nav-btn">Skills</a>
+            <a href="education.html" class="nav-btn">Educations</a>
+            <a href="favourite.html" class="nav-btn">Favourites</a>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main>
+            <!-- Top Intro Banner -->
+            <section class="about-hero">
+                <h2>⭐!ALL ABOUT ELVIANE THOMAS!⭐</h2>
+                <span class="thought-pill">❤️About Family &amp; Friends❤️</span>
+            </section>
+
+            <!-- Details & Big Aside Photo Sliders Section -->
+            <section class="about-sections" aria-label="About Elviane Details and Photo Sliders">
+
+                <!-- Row 1: Age, Date of Birth, and Place -->
+                <div class="quick-facts-grid">
+                    <article class="age-box">
+                        <span class="card-badge badge-dark">Age</span>
+                        <p class="box-value">20 Years Old</p>
+                    </article>
+
+                    <article class="dob-box">
+                        <span class="card-badge badge-cocoa">Date of Birth</span>
+                        <p class="box-value">31st August 2006</p>
+                    </article>
+
+                    <article class="location-box">
+                        <span class="card-badge badge-taupe">Place</span>
+                        <p class="box-value">Kota Marudu, Sabah</p>
+                    </article>
+                </div>
+
+                <!-- Stacked Sections with Big Picture Boxes Aside -->
+                <div class="family-friends-stack">
+
+                    <!-- FAMILY BOX: Text Left + Big Aside Picture Box Right -->
+                    <article class="info-box">
+                        <div class="info-text-col">
+                            <span class="card-badge badge-cocoa">Family</span>
+                            <ul>
+                                <li>This is her family with her parents along with her older brother and sister.</li>
+                                <li>Aside from that, are her sister in law, her nephew and her two cousins.</li>
+                                <li>These are the people who are her closest relative.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Big 2-Slot Aside Photo Slider -->
+                        <aside class="box-slider" data-slider="family" aria-label="Family Photo Gallery">
+                            <div class="box-slider-header">
+                                <span>Family Gallery</span>
+                                <span class="slide-counter">1 / 2</span>
+                            </div>
+
+                            <div class="box-slider-window">
+                                <button type="button" class="mini-slider-btn mini-prev" aria-label="Previous Family Photo">&#10094;</button>
+                                <button type="button" class="mini-slider-btn mini-next" aria-label="Next Family Photo">&#10095;</button>
+
+                                <div class="box-slides-track">
+                                    <!-- Family Slot 1 -->
+                                    <div class="box-slide-slot">
+                                        <img src="FAMPHOTO1.jpeg" alt="Family Photo 1">
+                                        <div class="slot-placeholder">
+                                            <span class="font-extrabold text-base text-stone-900">Family Photo 1</span>
+                                            <span class="text-xs mt-1">Add image path in <code>src=""</code></span>
+                                        </div>
+                                    </div>
+                                    <!-- Family Slot 2 -->
+                                    <div class="box-slide-slot">
+                                        <img src="FAMPHOTO2.jpeg" alt="Family Photo 2">
+                                        <div class="slot-placeholder">
+                                            <span class="font-extrabold text-base text-stone-900">Family Photo 2</span>
+                                            <span class="text-xs mt-1">Add image path in <code>src=""</code></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2 Dots Indicator -->
+                            <div class="mini-dots">
+                                <span class="mini-dot active" data-index="0"></span>
+                                <span class="mini-dot" data-index="1"></span>
+                            </div>
+                        </aside>
+                    </article>
+
+                    <!-- FRIENDS BOX: Text Left + Big Aside Picture Box Right -->
+                    <article class="info-box">
+                        <div class="info-text-col">
+                            <span class="card-badge badge-sand">Friends</span>
+                            <ul>
+                                <li>These are her friends, the people who stick to her through thick and thin.</li>
+                                <li>Wherever they may be, they will always stick to her.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Big 5-Slot Aside Photo Slider -->
+                        <aside class="box-slider" data-slider="friends" aria-label="Friends Photo Gallery">
+                            <div class="box-slider-header">
+                                <span>Friends Gallery</span>
+                                <span class="slide-counter">1 / 5</span>
+                            </div>
+
+                            <div class="box-slider-window">
+                                <button type="button" class="mini-slider-btn mini-prev" aria-label="Previous Friends Photo">&#10094;</button>
+                                <button type="button" class="mini-slider-btn mini-next" aria-label="Next Friends Photo">&#10095;</button>
+
+                                <div class="box-slides-track">
+                                    <!-- Friends Slot 1 -->
+                                    <div class="box-slide-slot">
+                                        <img src="FRIEND2.jpeg" alt="Friends Photo 1">
+                                        <div class="slot-placeholder">
+                                            <span class="font-extrabold text-base text-stone-900">Friends Photo 1</span>
+                                            <span class="text-xs mt-1">Add image path in <code>src=""</code></span>
+                                        </div>
+                                    </div>
+                                    <!-- Friends Slot 2 -->
+                                    <div class="box-slide-slot">
+                                        <img src="FRIEND1.jpeg" alt="Friends Photo 2">
+                                        <div class="slot-placeholder">
+                                            <span class="font-extrabold text-base text-stone-900">Friends Photo 2</span>
+                                            <span class="text-xs mt-1">Add image path in <code>src=""</code></span>
+                                        </div>
+                                    </div>
+                                    <!-- Friends Slot 3 -->
+                                    <div class="box-slide-slot">
+                                        <img src="FRIEND3.jpeg" alt="Friends Photo 3">
+                                        <div class="slot-placeholder">
+                                            <span class="font-extrabold text-base text-stone-900">Friends Photo 3</span>
+                                            <span class="text-xs mt-1">Add image path in <code>src=""</code></span>
+                                        </div>
+                                    </div>
+                                    <!-- Friends Slot 4 -->
+                                    <div class="box-slide-slot">
+                                        <img src="FRIEND4.jpeg" alt="Friends Photo 4">
+                                        <div class="slot-placeholder">
+                                            <span class="font-extrabold text-base text-stone-900">Friends Photo 4</span>
+                                            <span class="text-xs mt-1">Add image path in <code>src=""</code></span>
+                                        </div>
+                                    </div>
+                                    <!-- Friends Slot 5 -->
+                                    <div class="box-slide-slot">
+                                        <img src="FRIEND5.jpeg" alt="Friends Photo 5">
+                                        <div class="slot-placeholder">
+                                            <span class="font-extrabold text-base text-stone-900">Friends Photo 5</span>
+                                            <span class="text-xs mt-1">Add image path in <code>src=""</code></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 5 Dots Indicator -->
+                            <div class="mini-dots">
+                                <span class="mini-dot active" data-index="0"></span>
+                                <span class="mini-dot" data-index="1"></span>
+                                <span class="mini-dot" data-index="2"></span>
+                                <span class="mini-dot" data-index="3"></span>
+                                <span class="mini-dot" data-index="4"></span>
+                            </div>
+                        </aside>
+                    </article>
+
+                </div>
+
+                <!-- Bottom Navigation Footer with Back to Home Button -->
+                <div class="back-home-wrap">
+                    <a href="ELPEN.html" class="nav-btn">&larr; Back to Home</a>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="site-footer">
+           2026 Fadilla &bull; Home - Elviane Thomas
+        </footer>
+
+    </div>
+
+    <!-- JavaScript for Family (2-Slot) & Friends (5-Slot) Sliders -->
+    <script>
+        document.querySelectorAll('.box-slider').forEach(slider => {
+            const track = slider.querySelector('.box-slides-track');
+            const slides = Array.from(track.children);
+            const prevBtn = slider.querySelector('.mini-prev');
+            const nextBtn = slider.querySelector('.mini-next');
+            const dots = Array.from(slider.querySelectorAll('.mini-dot'));
+            const counter = slider.querySelector('.slide-counter');
+
+            let currentIndex = 0;
+
+            function updateSlider(index) {
+                track.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach((dot, idx) => dot.classList.toggle('active', idx === index));
+                if (counter) {
+                    counter.textContent = `${index + 1} / ${slides.length}`;
+                }
+            }
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateSlider(currentIndex);
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateSlider(currentIndex);
+            });
+
+            dots.forEach((dot, idx) => {
+                dot.addEventListener('click', () => {
+                    currentIndex = idx;
+                    updateSlider(currentIndex);
+                });
+            });
+
+            let touchStartX = 0;
+            track.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            track.addEventListener('touchend', e => {
+                const touchEndX = e.changedTouches[0].screenX;
+                if (touchEndX < touchStartX - 40) {
+                    currentIndex = (currentIndex + 1) % slides.length;
+                    updateSlider(currentIndex);
+                } else if (touchEndX > touchStartX + 40) {
+                    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                    updateSlider(currentIndex);
+                }
+            }, { passive: true });
+        });
+    </script>
+
+</body>
+</html>

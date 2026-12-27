@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Elviane Thomas</title>
+    <!-- Load Tailwind CSS for responsive layout helpers -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font 'Inter' for clean, modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. BASE PAGE STYLING & MUTED BLACK / BROWN THEME COLORS
+           ========================================================= */
+        :root {
+            --bg-color: #ebe4dc;        /* Warm muted oatmeal/sand background */
+            --card-bg: #faf7f4;         /* Soft warm off-white card surface */
+            --border-color: #1c1917;     /* Rich charcoal-black border */
+            --accent-espresso: #3e2723; /* Deep espresso brown */
+            --accent-brown: #6d4c41;     /* Muted cocoa brown */
+            --accent-taupe: #d7ccc8;     /* Soft muted taupe */
+            --accent-sand: #e6dcd3;      /* Warm muted beige */
+            --text-main: #1c1917;       /* Near-black primary text */
+            --text-muted: #57534e;       /* Muted warm stone-gray text */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            /* Subtle muted brown dot pattern background */
+            background-image: radial-gradient(#cbbeb5 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            min-height: 100vh;
+        }
+
+        /* =========================================================
+           LOGIN POPUP OVERLAY & MODAL STYLING
+           ========================================================= */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(28, 25, 23, 0.75);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            z-index: 1000;
+        }
+
+        .login-modal {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 8px 8px 0px var(--border-color);
+            overflow: hidden;
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #29211e 0%, #4e3b33 100%);
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--border-color);
+            color: #faf7f4;
+        }
+
+        .login-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .login-header p {
+            margin: 0.35rem 0 0 0;
+            font-size: 0.85rem;
+            color: #d7ccc8;
+            font-weight: 600;
+        }
+
+        .login-body {
+            padding: 1.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.15rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .form-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.7rem 0.95rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #f3ede7;
+            border: 2.5px solid var(--border-color);
+            border-radius: 10px;
+            outline: none;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-input:focus {
+            background-color: #ffffff;
+            box-shadow: 3px 3px 0px var(--border-color);
+        }
+
+        .login-submit-btn {
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #faf7f4;
+            background-color: var(--accent-espresso);
+            border: 2.5px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0px var(--border-color);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.2s ease,
+                        background-color 0.2s ease;
+        }
+
+        .login-submit-btn:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 6px 7px 0px var(--border-color);
+            background-color: #29211e;
+        }
+
+        .login-submit-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        .error-msg {
+            display: none;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #991b1b;
+            border-radius: 8px;
+            padding: 0.6rem 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        /* =========================================================
+           2. MAIN CONTAINER WITH BOLD CHARCOAL-BLACK BORDER
+              (Hidden by default until user logs in)
+           ========================================================= */
+        .page-wrapper {
+            display: none; /* Hidden until authenticated */
+            max-width: 960px;
+            margin: 2rem auto;
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 8px 8px 0px var(--border-color);
+            overflow: hidden;
+        }
+
+        /* =========================================================
+           3. HEADER BANNER
+           ========================================================= */
+        .site-header {
+            background: linear-gradient(135deg, #29211e 0%, #4e3b33 100%);
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--border-color);
+        }
+
+        .site-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0;
+            color: #faf7f4;
+        }
+
+        .site-subtitle {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #d7ccc8;
+        }
+
+        /* =========================================================
+           4. NAVIGATION BAR & INTERACTIVE HOVER MOVEMENT
+           ========================================================= */
+        .nav-bar {
+            background-color: #f3ede7;
+            padding: 1.25rem 1rem;
+            border-bottom: 3px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-main);
+            background-color: #faf7f4;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.65rem 1.25rem;
+            border: 2.5px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.2s ease,
+                        background-color 0.2s ease,
+                        color 0.2s ease;
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent-taupe);
+            color: var(--text-main);
+        }
+
+        .nav-btn:hover {
+            transform: translate(-3px, -4px) scale(1.04);
+            box-shadow: 6px 7px 0px var(--border-color);
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+        }
+
+        .nav-btn:active {
+            transform: translate(1px, 1px) scale(0.98);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        /* =========================================================
+           5. WELCOME HERO SECTION
+           ========================================================= */
+        .welcome-box {
+            margin: 1.75rem 1.75rem 1rem 1.75rem;
+            padding: 1.75rem;
+            background-color: #efe8e0;
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px var(--border-color);
+            text-align: center;
+        }
+
+        .welcome-box h2 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            margin: 0 0 0.65rem 0;
+            color: var(--text-main);
+        }
+
+        .welcome-box p {
+            font-size: 1.08rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* =========================================================
+           5B. REAL-TIME CLOCK CARD (ABOVE PHOTO SLIDER)
+           ========================================================= */
+        .realtime-card {
+            max-width: 680px;
+            margin: 1.15rem auto 0.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .realtime-inner {
+            background: linear-gradient(135deg, #f3ede7 0%, #e6dcd3 100%);
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px var(--border-color);
+            padding: 1rem 1.35rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .realtime-badge-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #3e2723;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 0 0 2px rgba(62, 39, 35, 0.25);
+            animation: pulseDot 1.6s infinite ease-in-out;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.65; }
+        }
+
+        .realtime-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            border: 2px solid var(--border-color);
+        }
+
+        .realtime-date {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .realtime-clock {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: var(--text-main);
+            background-color: #faf7f4;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.35rem 0.85rem;
+            box-shadow: 2px 2px 0px var(--border-color);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           6. IMAGE SLIDER SECTION STYLING (ALL 6 SECTIONS)
+           ========================================================= */
+        .slider-container {
+            position: relative;
+            max-width: 680px;
+            margin: 1rem auto 1.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .slider-wrapper {
+            overflow: hidden;
+            border-radius: 16px;
+            border: 2.5px solid var(--border-color);
+            box-shadow: 5px 5px 0px var(--border-color);
+            background-color: #faf7f4;
+        }
+
+        .slides-track {
+            display: flex;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slide-item {
+            min-width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            background-color: #faf7f4;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .slide-image-container {
+            width: 100%;
+            height: 320px;
+            background-color: #d7ccc8;
+            overflow: hidden;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .slide-item:hover .slide-image-container img {
+            transform: scale(1.03);
+        }
+
+        .slide-content {
+            padding: 1.5rem;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.3rem 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+            background-color: #d7ccc8;
+            color: #1c1917;
+        }
+
+        /* Badge color variants */
+        .badge-home { background-color: #1c1917; color: #faf7f4; }
+        .badge-about { background-color: #5d4037; color: #faf7f4; }
+        .badge-hobby { background-color: #d7ccc8; color: #1c1917; }
+        .badge-skills { background-color: #8d6e63; color: #faf7f4; }
+        .badge-edu { background-color: #e6dcd3; color: #1c1917; }
+        .badge-fav { background-color: #3e2723; color: #faf7f4; }
+
+        .slide-content p {
+            margin: 0;
+            font-size: 0.98rem;
+            line-height: 1.55;
+            color: #3e3834;
+        }
+
+        /* Slider Navigation Buttons */
+        .slider-btn {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            background-color: #faf7f4;
+            color: var(--border-color);
+            border: 2.5px solid var(--border-color);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+            transform: translateY(-52%) scale(1.08);
+            box-shadow: 4px 5px 0px var(--border-color);
+        }
+
+        .slider-btn:active {
+            transform: translateY(-50%) scale(0.95);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        .slider-btn-prev { left: 0.25rem; }
+        .slider-btn-next { right: 0.25rem; }
+
+        /* Dots Indicator */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            background-color: #d7ccc8;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dot.active {
+            background-color: var(--accent-espresso);
+            transform: scale(1.2);
+        }
+
+        /* =========================================================
+           6B. FUTURE GOAL SECTION (BELOW PHOTO SLIDER)
+           ========================================================= */
+        .goal-container {
+            max-width: 680px;
+            margin: 0.5rem auto 2.25rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .goal-card {
+            background-color: #efe8e0;
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0px var(--border-color);
+            padding: 1.5rem;
+        }
+
+        .goal-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .goal-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .goal-pill {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.28rem 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 999px;
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+        }
+
+        .goal-heading {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .goal-edit-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-main);
+            background-color: #faf7f4;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.4rem 0.8rem;
+            box-shadow: 2px 2px 0px var(--border-color);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .goal-edit-btn:hover {
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+            transform: translate(-1px, -2px);
+            box-shadow: 3px 4px 0px var(--border-color);
+        }
+
+        .goal-edit-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        .goal-display-box {
+            background-color: #faf7f4;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+            box-shadow: 3px 3px 0px var(--border-color);
+        }
+
+        .goal-text {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        .goal-subnote {
+            margin: 0.5rem 0 0 0;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .goal-editor-form {
+            display: none;
+            margin-top: 0.75rem;
+            background-color: #faf7f4;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 3px 3px 0px var(--border-color);
+        }
+
+        .goal-editor-form.active {
+            display: block;
+        }
+
+        .goal-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 82px;
+            padding: 0.65rem 0.85rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #f3ede7;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            resize: vertical;
+            outline: none;
+        }
+
+        .goal-textarea:focus {
+            background-color: #ffffff;
+            box-shadow: 2px 2px 0px var(--border-color);
+        }
+
+        .goal-editor-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.6rem;
+            margin-top: 0.75rem;
+        }
+
+        .goal-save-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #faf7f4;
+            background-color: var(--accent-espresso);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.45rem 0.95rem;
+            box-shadow: 2px 2px 0px var(--border-color);
+            cursor: pointer;
+        }
+
+        .goal-save-btn:hover {
+            background-color: #29211e;
+        }
+
+        .goal-cancel-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background-color: #e6dcd3;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.45rem 0.85rem;
+            box-shadow: 2px 2px 0px var(--border-color);
+            cursor: pointer;
+        }
+
+        .goal-cancel-btn:hover {
+            background-color: var(--accent-taupe);
+        }
+
+        /* =========================================================
+           7. FOOTER
+           ========================================================= */
+        .site-footer {
+            text-align: center;
+            padding: 1.25rem;
+            border-top: 3px solid var(--border-color);
+            background-color: #f3ede7;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Mobile spacing adjustment */
+        @media (max-width: 640px) {
+            .page-wrapper {
+                margin: 1rem;
+                border-radius: 16px;
+            }
+            .welcome-box {
+                margin: 1.25rem 1.25rem 0.75rem 1.25rem;
+                padding: 1.25rem;
+            }
+            .realtime-card,
+            .slider-container,
+            .goal-container {
+                padding: 0 1rem;
+            }
+            .realtime-inner {
+                justify-content: center;
+                text-align: center;
+            }
+            .slide-image-container {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Traditional Login Popup Overlay -->
+    <div id="loginOverlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <div class="login-modal">
+            <div class="login-header">
+                <h2 id="loginTitle">🔒 Member Login</h2>
+                <p>Enter your credentials to view Elviane Thomas's Profile</p>
+            </div>
+            <div class="login-body">
+                <div id="loginError" class="error-msg">Invalid username or password. Please try again.</div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="form-input" placeholder="Enter username" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="login-submit-btn">Log In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Page Container with Thick Border (Hidden until login) -->
+    <div class="page-wrapper" id="mainContent">
+
+        <!-- Header Section -->
+        <header class="site-header">
+            <h1 class="site-title">✨ Elviane Thomas ✨</h1>
+            <p class="site-subtitle">⭐HOMEPAGE⭐</p>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-bar" aria-label="Main Navigation">
+            <a href="Index.html" class="nav-btn active">Home</a>
+            <a href="ABOUTME.html" class="nav-btn">About Me</a>
+            <a href="HOBBY.html" class="nav-btn">Hobby</a>
+            <a href="SKILLS.html" class="nav-btn">Skills</a>
+            <a href="EDUCATION.html" class="nav-btn">Educations</a>
+            <a href="FAVOURITE.html" class="nav-btn">Favourites</a>
+        </nav>
+
+        <!-- Main Welcome Box -->
+        <main>
+            <section class="welcome-box">
+                <h2>⭐HER STORY⭐</h2>
+                <p>⭐ELVIANE THOMAS⭐</p>
+            </section>
+
+            <!-- Real-Time Date & Clock Section (Placed Above Photo Slider) -->
+            <section class="realtime-card" aria-label="Real-Time Clock and Date">
+                <div class="realtime-inner">
+                    <div class="realtime-badge-wrap">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span class="realtime-label">TIME</span>
+                        <span class="realtime-date" id="liveDate">Loading date...</span>
+                    </div>
+                    <div class="realtime-clock" id="liveClock" aria-live="polite">--:--:--</div>
+                </div>
+            </section>
+
+            <!-- 6-Picture Slider Section (Sliding through all sections up to Favourites) -->
+            <section class="slider-container" aria-label="Interactive Picture Slider">
+                <button class="slider-btn slider-btn-prev" id="prevBtn" aria-label="Previous Slide">&#10094;</button>
+                <button class="slider-btn slider-btn-next" id="nextBtn" aria-label="Next Slide">&#10095;</button>
+
+                <div class="slider-wrapper">
+                    <div class="slides-track" id="slidesTrack">
+
+                        <!-- Slide 1: Home -->
+                        <a href="ELPEN.html" class="slide-item">
+                            <div class="slide-image-container">
+                                <img src="HOMEELPEN.jpeg" alt="Home">
+                            </div>
+                            <div class="slide-content">
+                                <span class="card-badge badge-home">Home</span>
+                                <p>🦋</p>
+                            </div>
+                        </a>
+
+                        <!-- Slide 2: About Me -->
+                        <a href="ABOUTME.html" class="slide-item">
+                            <div class="slide-image-container">
+                                <img src="ELPEN-ABOUTME.jpeg" alt="About Me">
+                            </div>
+                            <div class="slide-content">
+                                <span class="card-badge badge-about">About Me</span>
+                                <p>☘️</p>
+                            </div>
+                        </a>
+
+                        <!-- Slide 3: Hobby -->
+                        <a href="HOBBY.html" class="slide-item">
+                            <div class="slide-image-container">
+                                <img src="ELPEN-HOBBY.jpeg" alt="Hobby">
+                            </div>
+                            <div class="slide-content">
+                                <span class="card-badge badge-hobby">Hobby</span>
+                                <p>💫</p>
+                            </div>
+                        </a>
+
+                        <!-- Slide 4: Skills -->
+                        <a href="skills.html" class="slide-item">
+                            <div class="slide-image-container">
+                                <img src="ELPEN-SKILLS.jpeg" alt="Skills">
+                            </div>
+                            <div class="slide-content">
+                                <span class="card-badge badge-skills">Skills</span>
+                                <p>🎸</p>
+                            </div>
+                        </a>
+
+                        <!-- Slide 5: Education -->
+                        <a href="education.html" class="slide-item">
+                            <div class="slide-image-container">
+                                <img src="ELPEN-EDUCATION.jpeg" alt="Education">
+                            </div>
+                            <div class="slide-content">
+                                <span class="card-badge badge-edu">Education</span>
+                                <p>🎓</p>
+                            </div>
+                        </a>
+
+                        <!-- Slide 6: Favourites -->
+                        <a href="favourite.html" class="slide-item">
+                            <div class="slide-image-container">
+                                <img src="ELPEN-FAVOURITES.jpeg" alt="Favourites">
+                            </div>
+                            <div class="slide-content">
+                                <span class="card-badge badge-fav">Favourites</span>
+                                <p>❤️</p>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Pagination Dots (6 dots for 6 slides) -->
+                <div class="slider-dots" id="sliderDots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                    <span class="dot" data-index="3"></span>
+                    <span class="dot" data-index="4"></span>
+                    <span class="dot" data-index="5"></span>
+                </div>
+            </section>
+
+            <!-- Future Goal Section (Placed Below Photo Slider) -->
+            <section class="goal-container" aria-label="Future Goal">
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <div class="goal-title-group">
+                            <span class="goal-pill">🎯 Future Goal</span>
+                            <h3 class="goal-heading">Vision Ahead</h3>
+                        </div>
+                        <button type="button" class="goal-edit-btn" id="editGoalBtn">✏️ Edit Goal</button>
+                    </div>
+
+                    <div class="goal-display-box" id="goalDisplayBox">
+                        <!-- Customize the default future goal text below or use Edit Goal -->
+                        <p class="goal-text" id="futureGoalText">
+                            Graduating with strong academic achievements, mastering new creative and technical skills, and building a fulfilling career that inspires others.
+                        </p>
+                        <p class="goal-subnote">⭐⭐⭐⭐⭐</p>
+                    </div>
+
+                    <form class="goal-editor-form" id="goalEditorForm">
+                        <label for="goalTextarea" class="block text-xs font-extrabold uppercase tracking-wider mb-2">Update Future Goal</label>
+                        <textarea id="goalTextarea" class="goal-textarea" placeholder="Write your future goal here..."></textarea>
+                        <div class="goal-editor-actions">
+                            <button type="button" class="goal-cancel-btn" id="cancelGoalBtn">Cancel</button>
+                            <button type="submit" class="goal-save-btn">Save Goal</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="site-footer">
+            2026 Fadilla &bull; Home - Elviane Thomas
+        </footer>
+
+    </div>
+
+    <!-- Login, Real-Time Clock, Goal Editor & Slider Functionality Script -->
+    <script>
+        // =========================================================
+        // 1. LOGIN VALIDATION LOGIC
+        // =========================================================
+        const loginOverlay = document.getElementById('loginOverlay');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+        const mainContent = document.getElementById('mainContent');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent page reload
+
+            const enteredUser = document.getElementById('username').value.trim();
+            const enteredPass = document.getElementById('password').value;
+
+            if (enteredUser === 'Elviane@Thomas' && enteredPass === '112233') {
+                // Hide login popup and reveal the homepage
+                loginOverlay.style.display = 'none';
+                mainContent.style.display = 'block';
+                loginError.style.display = 'none';
+                updateRealTimeClock();
+            } else {
+                // Show error message
+                loginError.style.display = 'block';
+            }
+        });
+
+        // =========================================================
+        // 2. REAL-TIME DATE & CLOCK LOGIC (UPDATES EVERY SECOND)
+        // =========================================================
+        const liveDateEl = document.getElementById('liveDate');
+        const liveClockEl = document.getElementById('liveClock');
+
+        function updateRealTimeClock() {
+            const now = new Date();
+
+            // Format readable date (e.g., Monday, November 30, 2026)
+            const formattedDate = now.toLocaleDateString(undefined, {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Format live time with seconds
+            const formattedTime = now.toLocaleTimeString(undefined, {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            if (liveDateEl) {
+                liveDateEl.textContent = formattedDate;
+            }
+            if (liveClockEl) {
+                liveClockEl.textContent = formattedTime;
+            }
+        }
+
+        // Run immediately and refresh every 1000ms
+        updateRealTimeClock();
+        setInterval(updateRealTimeClock, 1000);
+
+        // =========================================================
+        // 3. FUTURE GOAL CUSTOMIZATION & QUICK EDIT LOGIC
+        // =========================================================
+        const editGoalBtn = document.getElementById('editGoalBtn');
+        const goalEditorForm = document.getElementById('goalEditorForm');
+        const goalTextarea = document.getElementById('goalTextarea');
+        const cancelGoalBtn = document.getElementById('cancelGoalBtn');
+        const futureGoalText = document.getElementById('futureGoalText');
+
+        const GOAL_STORAGE_KEY = 'elviane_future_goal_v1';
+
+        // Load saved goal from localStorage if present
+        try {
+            const savedGoal = localStorage.getItem(GOAL_STORAGE_KEY);
+            if (savedGoal && savedGoal.trim().length > 0) {
+                futureGoalText.textContent = savedGoal.trim();
+            }
+        } catch (err) {
+            // Fallback gracefully if storage is restricted
+        }
+
+        editGoalBtn.addEventListener('click', () => {
+            goalTextarea.value = futureGoalText.textContent.trim();
+            goalEditorForm.classList.add('active');
+            goalTextarea.focus();
+        });
+
+        cancelGoalBtn.addEventListener('click', () => {
+            goalEditorForm.classList.remove('active');
+        });
+
+        goalEditorForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const updated = goalTextarea.value.trim();
+            if (updated.length > 0) {
+                futureGoalText.textContent = updated;
+                try {
+                    localStorage.setItem(GOAL_STORAGE_KEY, updated);
+                } catch (err) {
+                    // Ignore storage write errors
+                }
+            }
+            goalEditorForm.classList.remove('active');
+        });
+
+        // =========================================================
+        // 4. SLIDER FUNCTIONALITY
+        // =========================================================
+        const track = document.getElementById('slidesTrack');
+        const slides = Array.from(track.children);
+        const nextButton = document.getElementById('nextBtn');
+        const prevButton = document.getElementById('prevBtn');
+        const dotsContainer = document.getElementById('sliderDots');
+        const dots = Array.from(dotsContainer.children);
+
+        let currentIndex = 0;
+
+        function updateSlidePosition(index) {
+            track.style.transform = `translateX(-${index * 100}%)`;
+
+            // Update active dot
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === index);
+            });
+        }
+
+        // Next button click
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateSlidePosition(currentIndex);
+        });
+
+        // Previous button click
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateSlidePosition(currentIndex);
+        });
+
+        // Dot indicators click
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                currentIndex = idx;
+                updateSlidePosition(currentIndex);
+            });
+        });
+
+        // Support swipe gestures on mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        track.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        track.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                // Swiped Left -> Next slide
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateSlidePosition(currentIndex);
+            }
+            if (touchEndX > touchStartX + 50) {
+                // Swiped Right -> Previous slide
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateSlidePosition(currentIndex);
+            }
+        }
+    </script>
+
+</body>
+</html>

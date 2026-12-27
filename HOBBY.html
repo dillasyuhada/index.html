@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobby - Elpen</title>
+    <!-- Load Tailwind CSS for responsive layout helpers -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font 'Inter' for clean, modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================================
+1. BASE PAGE STYLING & MUTED BLACK / BROWN THEME COLORS
+            ========================================================= */
+        :root {
+            --bg-color: #ebe4dc;        /* Warm muted oatmeal/sand background */
+            --card-bg: #faf7f4;         /* Soft warm off-white card surface */
+            --border-color: #1c1917;     /* Rich charcoal-black border */
+            --accent-espresso: #3e2723;  /* Deep espresso brown */
+            --accent-brown: #6d4c41;     /* Muted cocoa brown */
+            --accent-taupe: #d7ccc8;     /* Soft muted taupe */
+            --accent-sand: #e6dcd3;      /* Warm muted beige */
+            --text-main: #1c1917;        /* Near-black primary text */
+            --text-muted: #57534e;       /* Muted warm stone-gray text */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            /* Subtle muted brown dot pattern background */
+            background-image: radial-gradient(#cbbeb5 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        /* =========================================================
+2. MAIN CONTAINER WITH BOLD CHARCOAL-BLACK BORDER
+            ========================================================= */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 2rem auto;
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 8px 8px 0px var(--border-color);
+            overflow: hidden;
+        }
+
+        /* =========================================================
+3. HEADER BANNER
+            ========================================================= */
+        .site-header {
+            background: linear-gradient(135deg, #29211e 0%, #4e3b33 100%);
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--border-color);
+        }
+
+        .site-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0;
+            color: #faf7f4;
+        }
+
+        .site-subtitle {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #d7ccc8;
+        }
+
+        /* =========================================================
+4. NAVIGATION BAR & INTERACTIVE HOVER MOVEMENT
+            ========================================================= */
+        .nav-bar {
+            background-color: #f3ede7;
+            padding: 1.25rem 1rem;
+            border-bottom: 3px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-main);
+            background-color: #faf7f4;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.65rem 1.25rem;
+            border: 2.5px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.2s ease,
+                        background-color 0.2s ease,
+                        color 0.2s ease;
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent-taupe);
+            color: var(--text-main);
+        }
+
+        .nav-btn:hover {
+            transform: translate(-3px, -4px) scale(1.04);
+            box-shadow: 6px 7px 0px var(--border-color);
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+        }
+
+        .nav-btn:active {
+            transform: translate(1px, 1px) scale(0.98);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        /* =========================================================
+5. WELCOME HERO SECTION
+            ========================================================= */
+        .welcome-box {
+            margin: 1.75rem 1.75rem 1rem 1.75rem;
+            padding: 1.75rem;
+            background-color: #efe8e0;
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px var(--border-color);
+            text-align: center;
+        }
+
+        .welcome-box h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin: 0 0 0.5rem 0;
+            color: var(--text-main);
+        }
+
+        .welcome-box p {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* =========================================================
+6. STACKED (VERTICAL) BOXES SECTION FOR HOBBIES
+            ========================================================= */
+        .cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 1rem 1.75rem 2rem 1.75rem;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background-color: #faf7f4;
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 4px 4px 0px var(--border-color);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.22s ease,
+                        background-color 0.22s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 6px 7px 0px var(--border-color);
+            background-color: #efe8e0;
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.3rem 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+            background-color: #d7ccc8;
+            color: #1c1917;
+        }
+
+        .badge-hobby { background-color: #d7ccc8; color: #1c1917; }
+        .badge-video { background-color: #5d4037; color: #faf7f4; }
+        .badge-pic { background-color: #3e2723; color: #faf7f4; }
+
+        /* Larger media slots inside cards */
+        .card-media-slot {
+            width: 100%;
+            height: 380px;
+            background-color: #e6dcd3;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            margin: 0.75rem 0 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .card-media-slot img,
+        .card-media-slot video,
+        .card-media-slot iframe {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .info-card p {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.55;
+            color: #3e3834;
+        }
+
+        /* =========================================================
+7. FOOTER
+            ========================================================= */
+        .site-footer {
+            text-align: center;
+            padding: 1.25rem;
+            border-top: 3px solid var(--border-color);
+            background-color: #f3ede7;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Mobile spacing adjustment */
+        @media (max-width: 640px) {
+            .page-wrapper {
+                margin: 1rem;
+                border-radius: 16px;
+            }
+            .welcome-box {
+                margin: 1.25rem 1.25rem 0.75rem 1.25rem;
+                padding: 1.25rem;
+            }
+            .cards-stack {
+                padding: 0.75rem 1.25rem 1.5rem 1.25rem;
+            }
+            .card-media-slot {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Page Container with Thick Border -->
+    <div class="page-wrapper">
+
+        <!-- Header Section -->
+        <header class="site-header">
+            <h1 class="site-title">✨ Elviane Thomas ✨</h1>
+            <p class="site-subtitle">⭐HOBBIES⭐</p>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-bar" aria-label="Main Navigation">
+            <a href="Index.html" class="nav-btn">Home</a>
+            <a href="ABOUTME.html" class="nav-btn">About Me</a>
+            <a href="HOBBY.html" class="nav-btn active">Hobby</a>
+            <a href="skills.html" class="nav-btn">Skills</a>
+            <a href="education.html" class="nav-btn">Educations</a>
+            <a href="favourite.html" class="nav-btn">Favourites</a>
+        </nav>
+
+        <!-- Main Welcome Box -->
+        <main>
+            <section class="welcome-box">
+                <h2>⭐Her Hobbies⭐</h2>
+                <p>⭐ELVIANE AND HER PASSIONS⭐</p>
+            </section>
+
+            <!-- Stacked Vertical Boxes Section -->
+            <section class="cards-stack" aria-label="Hobby Sections">
+                
+                <!-- Box 1: Guitar & Music Hobby -->
+                <div class="info-card">
+                    <span class="card-badge badge-hobby">Playing Guitar</span>
+                    <div class="card-media-slot">
+                        <img src="GUITAR.jpeg" alt="Playing Guitar">
+                        <span></span>
+                    </div>
+                    <p><strong>Elviane loves to play guitar during her leisure time</p>
+                </div>
+
+                <!-- Box 2: Video Presentation Slot -->
+                <div class="info-card">
+                    <span class="card-badge badge-video">Video</span>
+                    <div class="card-media-slot" style="background-color: #29211e; color: #d7ccc8;">
+                        <!-- Fill in your video file path inside src="" below -->
+                        <video src="VIDEO.mp4" controls preload="metadata">
+                        </video>
+                    </div>
+                    <p><strong>This video is Elviane playing a song by one of her favourite song</p>
+                </div>
+
+                <!-- Box 3: Sleeping & Description Slot -->
+                <div class="info-card">
+                    <span class="card-badge badge-pic">Sleeping</span>
+                    <div class="card-media-slot">
+                        <!-- Replace src with your sleeping photo when ready -->
+                        <img src="SLEEP.jpeg" alt="Sleeping">
+                        <span></span>
+                    </div>
+                    <p><strong>She loves sleeping, anywhere and anytime</strong></p>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="site-footer">
+            2026 Fadilla &bull; Home - Elviane Thomas
+        </footer>
+
+    </div>
+
+</body>
+</html>

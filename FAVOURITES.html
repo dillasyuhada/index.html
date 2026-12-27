@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favourites - Elviane Thomas</title>
+    <!-- Load Tailwind CSS for responsive layout helpers -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font 'Inter' for clean, modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================================
+1. BASE PAGE STYLING & MUTED BLACK / BROWN THEME COLORS
+           ========================================================= */
+        :root {
+            --bg-color: #ebe4dc;        /* Warm muted oatmeal/sand background */
+            --card-bg: #faf7f4;         /* Soft warm off-white card surface */
+            --border-color: #1c1917;     /* Rich charcoal-black border */
+            --accent-espresso: #3e2723; /* Deep espresso brown */
+            --accent-brown: #6d4c41;     /* Muted cocoa brown */
+            --accent-taupe: #d7ccc8;     /* Soft muted taupe */
+            --accent-sand: #e6dcd3;      /* Warm muted beige */
+            --text-main: #1c1917;       /* Near-black primary text */
+            --text-muted: #57534e;       /* Muted warm stone-gray text */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            /* Subtle muted brown dot pattern background */
+            background-image: radial-gradient(#cbbeb5 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            min-height: 100vh;
+        }
+
+        /* =========================================================
+2. MAIN CONTAINER WITH BOLD CHARCOAL-BLACK BORDER
+           ========================================================= */
+        .page-wrapper {
+            max-width: 960px;
+            margin: 2rem auto;
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 8px 8px 0px var(--border-color);
+            overflow: hidden;
+        }
+
+        /* =========================================================
+3. HEADER BANNER
+           ========================================================= */
+        .site-header {
+            background: linear-gradient(135deg, #29211e 0%, #4e3b33 100%);
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--border-color);
+        }
+
+        .site-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0;
+            color: #faf7f4;
+        }
+
+        .site-subtitle {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #d7ccc8;
+            letter-spacing: 0.08em;
+        }
+
+        /* =========================================================
+4. NAVIGATION BAR & INTERACTIVE HOVER MOVEMENT
+           ========================================================= */
+        .nav-bar {
+            background-color: #f3ede7;
+            padding: 1.25rem 1rem;
+            border-bottom: 3px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-main);
+            background-color: #faf7f4;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.65rem 1.25rem;
+            border: 2.5px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.2s ease,
+                        background-color 0.2s ease,
+                        color 0.2s ease;
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent-taupe);
+            color: var(--text-main);
+        }
+
+        .nav-btn:hover {
+            transform: translate(-3px, -4px) scale(1.04);
+            box-shadow: 6px 7px 0px var(--border-color);
+            background-color: var(--accent-espresso);
+            color: #faf7f4;
+        }
+
+        .nav-btn:active {
+            transform: translate(1px, 1px) scale(0.98);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        /* =========================================================
+5. PAGE INTRO HERO SECTION
+           ========================================================= */
+        .intro-box {
+            margin: 1.75rem 1.75rem 1.5rem 1.75rem;
+            padding: 1.5rem;
+            background-color: #efe8e0;
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px var(--border-color);
+            text-align: center;
+        }
+
+        .intro-box h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin: 0 0 0.4rem 0;
+            color: var(--text-main);
+        }
+
+        .intro-box p {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* =========================================================
+6. FAVOURITES GRID (COLOURS, SONGS, MOVIES, FOOD)
+           ========================================================= */
+        .favourites-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            padding: 0 1.75rem 2rem 1.75rem;
+        }
+
+        .fav-card {
+            background-color: #faf7f4;
+            border: 2.5px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0px var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.2s ease;
+        }
+
+        .fav-card:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 7px 8px 0px var(--border-color);
+        }
+
+        .fav-card-header {
+            padding: 1.05rem 1.35rem;
+            border-bottom: 2.5px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-colours {
+            background-color: #e6dcd3;
+            color: var(--text-main);
+        }
+
+        .header-songs {
+            background-color: #3e2723;
+            color: #faf7f4;
+        }
+
+        .header-movies {
+            background-color: #5d4037;
+            color: #faf7f4;
+        }
+
+        .header-food {
+            background-color: #d7ccc8;
+            color: var(--text-main);
+        }
+
+        .fav-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.7rem;
+            border: 2px solid var(--border-color);
+            border-radius: 999px;
+            background-color: #faf7f4;
+            color: var(--text-main);
+        }
+
+        .fav-image-box {
+            width: 100%;
+            height: 185px;
+            background-color: #d7ccc8;
+            border-bottom: 2.5px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .fav-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .fav-card:hover .fav-image-box img {
+            transform: scale(1.03);
+        }
+
+        .fav-card-body {
+            padding: 1.35rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .fav-card-body h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .fav-item {
+            background-color: #f3ede7;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.92rem;
+        }
+
+        .fav-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent-brown);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Bullet list inside each box (overrides Tailwind reset) */
+        .fav-list {
+            list-style-type: disc;
+            padding-left: 1.25rem;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.45;
+        }
+
+        .fav-list li::marker {
+            color: var(--accent-espresso);
+            font-weight: 800;
+        }
+
+        /* Color swatch preview dots inside Colours card */
+        .swatch-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.45rem;
+        }
+
+        .swatch-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            display: inline-block;
+        }
+
+        /* =========================================================
+7. FOOTER
+           ========================================================= */
+        .site-footer {
+            text-align: center;
+            padding: 1.25rem;
+            border-top: 3px solid var(--border-color);
+            background-color: #f3ede7;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Responsive Layout for Mobile & Tablet */
+        @media (max-width: 768px) {
+            .favourites-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1.25rem 1.75rem 1.25rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-wrapper {
+                margin: 1rem;
+                border-radius: 16px;
+            }
+            .intro-box {
+                margin: 1.25rem;
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Page Container with Thick Border -->
+    <div class="page-wrapper">
+
+        <!-- Header Section -->
+        <header class="site-header">
+            <h1 class="site-title">✨ Elviane Thomas ✨</h1>
+            <p class="site-subtitle">⭐FAVOURITES⭐</p>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-bar" aria-label="Main Navigation">
+            <a href="Index.html" class="nav-btn">Home</a>
+            <a href="ABOUTME.html" class="nav-btn">About Me</a>
+            <a href="HOBBY.html" class="nav-btn">Hobby</a>
+            <a href="SKILLS.html" class="nav-btn">Skills</a>
+            <a href="EDUCATION.html" class="nav-btn">Educations</a>
+            <a href="FAVOURITES.html" class="nav-btn active">Favourites</a>
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Intro Banner -->
+            <section class="intro-box">
+                <h2>❤️ Things I Love❤️</h2>
+                <p>My favourite colours, songs, movies, and food</p>
+            </section>
+
+            <!-- 4-Box Grid: Colours, Songs, Movies, Food -->
+            <div class="favourites-grid">
+
+                <!-- Box 1: Colours -->
+                <article class="fav-card">
+                    <div class="fav-card-header header-colours">
+                        <span class="font-extrabold text-base">🎨 Colours</span>
+                        <span class="fav-badge">Palette</span>
+                    </div>
+                    <div class="fav-image-box">
+                        <img src="PURPLE.jpeg" alt="Favourite Colours">
+                    </div>
+                    <div class="fav-card-body">
+                        <h3>Favourite Colours</h3>
+
+                        <div class="fav-item">
+                            <span class="fav-label">🎨 Shades</span>
+                            <ul class="fav-list">
+                                <li>Lilac, Lavender, and Violet</li>
+                            </ul>
+                            <div class="swatch-row" aria-hidden="true">
+                                <span class="swatch-dot" style="background-color: #C8A2C8;"></span>
+                                <span class="swatch-dot" style="background-color: #E6E6FA;"></span>
+                                <span class="swatch-dot" style="background-color: #8A2BE2;"></span>
+                            </div>
+                        </div>
+
+                        <div class="fav-item">
+                            <span class="fav-label">Vibe</span>
+                            <ul class="fav-list">
+                                <li>She loves anything that is purple, and she also loves brown and beige as most of her wardrobe.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Box 2: Songs (3 Points) -->
+                <article class="fav-card">
+                    <div class="fav-card-header header-songs">
+                        <span class="font-extrabold text-base">🎵 Songs</span>
+                        <span class="fav-badge">Music</span>
+                    </div>
+                    <div class="fav-image-box">
+                        <img src="BON.jpeg" alt="Favourite Songs">
+                    </div>
+                    <div class="fav-card-body">
+                        <h3>Favourite Songs</h3>
+
+                        <div class="fav-item">
+                            <span class="fav-label">Top Picks</span>
+                            <ul class="fav-list">
+                                <li>Always by Bon Jovi</li>
+                                <li>The Man Who Can't Be Move by The Script</li>
+                                <li>Wildflower by Billie Eilish</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Box 3: Movies (3 Points) -->
+                <article class="fav-card">
+                    <div class="fav-card-header header-movies">
+                        <span class="font-extrabold text-base">🎬 Movies</span>
+                        <span class="fav-badge">Cinema</span>
+                    </div>
+                    <div class="fav-image-box">
+                        <img src="MOVIE.jpeg" alt="Favourite Movies">
+                    </div>
+                    <div class="fav-card-body">
+                        <h3>Favourite Movies</h3>
+
+                        <div class="fav-item">
+                            <span class="fav-label">All-Time Picks</span>
+                            <ul class="fav-list">
+                                <li>10 Things I Hate About You</li>
+                                <li>All of the Spiderman Movies (MARVEL)</li>
+                                <li>Barcelona A Love Untold</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Box 4: Food -->
+                <article class="fav-card">
+                    <div class="fav-card-header header-food">
+                        <span class="font-extrabold text-base">🍜 Food</span>
+                        <span class="fav-badge">Eats</span>
+                    </div>
+                    <div class="fav-image-box">
+                        <img src="GEPUK.jpeg" alt="Favourite Food">
+                    </div>
+                    <div class="fav-card-body">
+                        <h3>Favourite Food</h3>
+
+                        <div class="fav-item">
+                            <span class="fav-label">Comfort Meals</span>
+                            <ul class="fav-list">
+                                <li>She loves Ayam Gepuk, After classes she would be craving this meal and in the end of the day would be no more money left</li>
+                            </ul>
+                        </div>
+
+                        <div class="fav-item">
+                            <span class="fav-label">😋😋😋</span>
+                            <ul class="fav-list">
+                                <li>She loves to drink Milk Tea, no matter how expensive it is now in this economy</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="site-footer">
+            2026 Fadilla &bull; Favourites - Elviane Thomas
+        </footer>
+
+    </div>
+
+</body>
+</html>
